@@ -26,7 +26,6 @@ button:disabled{opacity:.6}
 .notice{border-left:4px solid var(--warn);background:#fff7f0;padding:12px 14px;border-radius:8px;font-size:14px;margin-bottom:16px}
 .scan{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
 .cap{font-size:14px;color:var(--sub);margin:0 0 10px;font-weight:600}
-.out{background:none;border:1px solid #c5ccd8;color:var(--ink);font-weight:600;font-size:15px;padding:10px;margin-top:6px}
 .hide{display:none}
 </style>
 </head>
@@ -59,7 +58,6 @@ button:disabled{opacity:.6}
       <a id="lnk" target="_blank" rel="noopener"><img id="img" class="scan" alt="제출한 진로활동 희망분야 조사서"></a>
       <p class="hint">이미지를 누르면 크게 볼 수 있습니다.</p>
     </div>
-    <button class="out" id="back" type="button">다른 학생 확인하기</button>
   </section>
 </main>
 <script>
@@ -114,11 +112,6 @@ window.addEventListener("hashchange",()=>location.reload());
   catch(x){ $("login").classList.remove("hide");
     $("err").textContent = x.message==="secure" ? "보안 연결(https) 주소로 접속해 주시기 바랍니다." : "링크가 올바르지 않습니다. 아래에 이름과 비밀번호를 입력해 주세요."; }
 })();
-$("back").addEventListener("click",()=>{
-  history.replaceState(null,"",location.pathname);
-  $("result").classList.add("hide");$("login").classList.remove("hide");
-  $("img").removeAttribute("src");$("pw").value="";$("nm").value="";$("err").textContent="";$("nm").focus();
-});
 </script>
 </body>
 </html>
